@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>《石器時代》新手攻略樹狀圖</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Noto Sans TC 與 Noto Serif TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        serif: ['"Noto Serif TC"', 'serif'],
+                    },
+                    colors: {
+                        parchment: {
+                            50: '#FDFBF7',
+                            100: '#F7F1E3',
+                            200: '#EDE0C8',
+                            300: '#DFC9A4',
+                        },
+                        wood: {
+                            light: '#A67C52',
+                            DEFAULT: '#7A5438',
+                            dark: '#4A311E',
+                        },
+                        stone: {
+                            light: '#8E9299',
+                            DEFAULT: '#595E66',
+                            dark: '#35383D',
+                        },
+                        forest: {
+                            light: '#68A377',
+                            DEFAULT: '#3E7A50',
+                            dark: '#254F32',
+                        },
+                        amberGold: {
+                            light: '#F4CE74',
+                            DEFAULT: '#D99B26',
+                            dark: '#A66F0F',
+                        }
+                    },
+                    boxShadow: {
+                        'node': '0 4px 0 0 rgba(74, 49, 30, 0.25), 0 8px 16px -4px rgba(74, 49, 30, 0.15)',
+                        'node-active': '0 0 0 3px #D99B26, 0 8px 20px -2px rgba(217, 155, 38, 0.35)',
+                        'card': '0 6px 0 0 rgba(74, 49, 30, 0.18), 0 12px 24px -6px rgba(74, 49, 30, 0.12)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 自訂背景羊皮紙與網格紋理 */
+        body {
+            background-color: #F7F1E3;
+            background-image: 
+                radial-gradient(rgba(122, 84, 56, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(253, 251, 247, 0.7), rgba(237, 224, 200, 0.5));
+            background-size: 24px 24px, 100% 100%;
+            color: #35383D;
+        }
+
+        /* 樹狀連線樣式 */
+        .tree-branch-transition {
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease, transform 0.35s ease;
+            overflow: hidden;
+        }
+        .branch-collapsed {
+            max-height: 0 !important;
+            opacity: 0;
+            transform: translateY(-8px);
+            pointer-events: none;
+        }
+        .branch-expanded {
+            max-height: 1200px;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 搜尋高亮動畫 */
+        @keyframes pulseHighlight {
+            0%, 100% { box-shadow: 0 0 0 3px rgba(217, 155, 38, 0.8), 0 0 15px rgba(217, 155, 38, 0.5); }
+            50% { box-shadow: 0 0 0 6px rgba(217, 155, 38, 0.3), 0 0 25px rgba(217, 155, 38, 0.7); }
+        }
+        .search-match {
+            animation: pulseHighlight 1.6s infinite;
+            border-color: #D99B26 !important;
+            background-color: #FFFDF5 !important;
+        }
+
+        /* 自訂捲軸 */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #EDE0C8;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #A67C52;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7A5438;
+        }
+
+        /* 遊戲感按鈕按壓效果 */
+        .game-btn {
+            transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.2s ease;
+        }
+        .game-btn:active {
+            transform: translateY(2px);
+        }
+
+        /* 手機版詳情彈窗動畫 */
+        .drawer-enter {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .drawer-exit {
+            transform: translateY(100%);
+            opacity: 0;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amberGold-light selection:text-wood-dark">
+
+    <!-- 頂部標題列與工具列 -->
+    <header class="sticky top-0 z-30 bg-parchment-50/95 backdrop-blur-md border-b-4 border-wood-light/40 shadow-sm">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                
+                <!-- 標題與副標題 -->
+                <div class="flex items-start sm:items-center gap-3">
+                    <div class="flex-shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-forest to-forest-dark border-2 border-amberGold flex items-center justify-center shadow-md text-2xl sm:text-3xl select-none">
+                        🦖
+                    </div>
+                    <div>
+                        <h1 class="font-serif text-xl sm:text-2xl lg:text-3xl font-black text-wood-dark tracking-wide leading-tight">
+                            《石器時代》冒險路線樹狀圖 — 新手到老手分流指南
+                        </h1>
+                        <p class="text-xs sm:text-sm text-wood font-medium mt-0.5 flex items-center flex-wrap gap-x-2">
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amberGold/20 text-amberGold-dark border border-amberGold/40">
+                                史前原始冒險風・單頁互動導覽
+                            </span>
+                            <span>先走主線，再選流派，輕鬆上手不迷路</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 搜尋與快捷控制按鈕 -->
+                <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                    <!-- 關鍵字搜尋框 -->
+                    <div class="relative flex-grow sm:flex-grow-0 sm:w-56 md:w-64">
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            placeholder="搜尋：靈石、莊園、女寵..." 
+                            class="w-full pl-9 pr-8 py-2 rounded-xl bg-parchment-100 border-2 border-wood-light/40 focus:border-amberGold focus:bg-white focus:outline-none text-sm font-medium text-wood-dark placeholder:text-wood-light/70 transition-colors"
+                        >
+                        <svg class="w-4 h-4 text-wood-light absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                        <button id="clearSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-wood-light hover:text-wood-dark text-sm font-bold" title="清除搜尋">✕</button>
+                    </div>
+
+                    <!-- 快捷按鈕群組 -->
+                    <div class="flex items-center gap-2">
+                        <button id="expandAllBtn" class="game-btn px-3 py-2 rounded-xl bg-forest text-white text-xs sm:text-sm font-bold border-b-2 border-forest-dark hover:bg-forest-light shadow-sm">
+                            全部展開
+                        </button>
+                        <button id="collapseAllBtn" class="game-btn px-3 py-2 rounded-xl bg-stone text-white text-xs sm:text-sm font-bold border-b-2 border-stone-dark hover:bg-stone-light shadow-sm">
+                            全部收合
+                        </button>
+                        <button id="resetBtn" class="game-btn px-3 py-2 rounded-xl bg-parchment-200 text-wood-dark text-xs sm:text-sm font-bold border-b-2 border-wood-light/50 hover:bg-parchment-300 shadow-sm">
+                            重置選擇
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 探索進度條 -->
+            <div class="mt-3 pt-3 border-t border-wood-light/20 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="flex items-center gap-2 text-xs font-bold text-wood-dark">
+                    <span>🧭 攻略步驟探索進度：</span>
+                    <span id="progressText" class="text-forest-dark">已完成 0 / 0 個步驟 (0%)</span>
+                </div>
+                <div class="w-full sm:w-64 md:w-80 h-3 bg-parchment-200 rounded-full overflow-hidden border border-wood-light/30 p-0.5">
+                    <div id="progressBar" class="h-full bg-gradient-to-r from-forest-light via-forest to-amberGold rounded-full transition-all duration-500 ease-out" style="width: 0%;"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主內容區：左側樹狀圖主畫布 + 右側互動詳情面板 -->
+    <main class="flex-grow max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+            
+            <!-- 樹狀導覽主畫布 (佔 8 欄，寬螢幕置中清晰) -->
+            <section class="xl:col-span-8 flex flex-col items-center">
+                
+                <!-- 提示訊息條（搜尋結果數量） -->
+                <div id="searchStatus" class="hidden w-full mb-4 px-4 py-2 rounded-xl bg-amberGold/15 border border-amberGold/40 text-wood-dark text-sm font-medium flex items-center justify-between">
+                    <span id="searchStatusText"></span>
+                    <button id="searchClearInline" class="text-xs font-bold text-amberGold-dark underline hover:text-wood-dark">清除篩選</button>
+                </div>
+
+                <!-- 第一層：總入口【新手起手式（共同主線）】 -->
+                <div class="w-full max-w-2xl relative z-10">
+                    <div class="text-center mb-2">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black tracking-wider uppercase bg-wood-dark text-parchment-50 shadow-sm">
+                            ⭐ 第一層：唯一必看主線
+                        </span>
+                    </div>
+
+                    <!-- 主線根節點卡片 -->
+                    <div 
+                        id="node-main" 
+                        data-node-id="main"
+                        class="tree-node cursor-pointer bg-gradient-to-br from-parchment-50 to-parchment-100 rounded-2xl border-4 border-amberGold shadow-node p-4 sm:p-5 transition-all hover:-translate-y-0.5 relative"
+                    >
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-xl bg-amberGold/20 border-2 border-amberGold flex items-center justify-center text-2xl flex-shrink-0">
+                                    🔥
+                                </div>
+                                <div>
+                                    <div class="flex items-center gap-2 flex-wrap">
+                                        <h2 class="font-serif text-lg sm:text-xl font-black text-wood-dark">新手起手式（共同主線）</h2>
+                                        <span class="px-2 py-0.5 text-[11px] font-bold rounded-md bg-red-100 text-red-700 border border-red-200">必看</span>
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-wood mt-0.5">剛踏入尼斯大陸？先完成這五步，打好基礎再選流派！</p>
+                                </div>
+                            </div>
+                            <button 
+                                type="button"
+                                class="toggle-branch-btn flex-shrink-0 w-9 h-9 rounded-xl bg-parchment-200 hover:bg-amberGold-light/50 text-wood-dark flex items-center justify-center font-bold transition-colors border border-wood-light/30"
+                                data-target="branch-main"
+                                title="展開/收合主線子項目"
+                            >
+                                <span class="chevron transition-transform duration-300">▼</span>
+                            </button>
+                        </div>
+
+                        <!-- 主線子項目容器 -->
+                        <div id="branch-main" class="tree-branch-transition branch-expanded mt-4 pt-4 border-t-2 border-dashed border-amberGold/40">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                                <!-- 由 JS 動態渲染主線子項目 -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 視覺樹狀連線：從主線向下分出四條支線 (桌機版 SVG 曲線) -->
+                <div class="hidden md:block w-full h-16 relative -my-1 pointer-events-none select-none" aria-hidden="true">
+                    <svg class="w-full h-full" viewBox="0 0 800 64" preserveAspectRatio="none">
+                        <!-- 中央垂直主幹 -->
+                        <path d="M 400 0 L 400 22" stroke="#7A5438" stroke-width="4" stroke-linecap="round" fill="none" />
+                        <!-- 左1 紅/琥珀系：戰鬥競技派 -->
+                        <path d="M 400 22 C 400 44, 100 24, 100 64" stroke="#B91C1C" stroke-width="3.5" fill="none" stroke-dasharray="6,4" />
+                        <!-- 左2 藍綠/青石系：副本挑戰派 -->
+                        <path d="M 400 22 C 400 44, 300 24, 300 64" stroke="#0F766E" stroke-width="3.5" fill="none" stroke-dasharray="6,4" />
+                        <!-- 右1 金黃/琥珀系：農夫賺錢派 -->
+                        <path d="M 400 22 C 400 44, 500 24, 500 64" stroke="#B45309" stroke-width="3.5" fill="none" stroke-dasharray="6,4" />
+                        <!-- 右2 森林綠/粉橘系：休閒收集派 -->
+                        <path d="M 400 22 C 400 44, 700 24, 700 64" stroke="#15803D" stroke-width="3.5" fill="none" stroke-dasharray="6,4" />
+                        <!-- 交會圓點 -->
+                        <circle cx="400" cy="22" r="5" fill="#D99B26" stroke="#4A311E" stroke-width="2" />
+                    </svg>
+                </div>
+
+                <!-- 手機版簡化垂直連線 -->
+                <div class="md:hidden w-1 h-8 bg-wood-light/60 my-1 rounded-full"></div>
+
+                <!-- 第二層標題 -->
+                <div class="text-center mb-4">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black tracking-wider bg-wood/10 text-wood-dark border border-wood/20">
+                        🌿 第二層：選擇你想走的四大流派
+                    </span>
+                </div>
+
+                <!-- 第二層：四大玩家流派分枝 -->
+                <div id="factionsContainer" class="w-full grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- 由 JS 動態渲染四大流派與各自的子項目 -->
+                </div>
+
+            </section>
+
+            <!-- 右側互動詳情面板 (桌機版固定 Sticky；手機版改為底部滑出抽屜) -->
+            <aside id="detailPanelBackdrop" class="hidden xl:block fixed xl:static inset-0 z-40 bg-black/40 xl:bg-transparent backdrop-blur-xs xl:backdrop-blur-none xl:col-span-4 transition-opacity">
+                <div id="detailPanelCard" class="xl:sticky xl:top-32 bg-parchment-50 rounded-t-3xl xl:rounded-3xl border-t-4 xl:border-4 border-wood shadow-card flex flex-col max-h-[88vh] xl:max-h-[calc(100vh-10rem)] w-full absolute xl:static bottom-0 left-0 right-0 overflow-hidden transition-transform duration-300">
+                    
+                    <!-- 手機版關閉按鈕列 -->
+                    <div class="xl:hidden flex items-center justify-between px-5 py-3 bg-parchment-100 border-b border-wood-light/30">
+                        <span class="text-xs font-bold text-wood">攻略節點詳情</span>
+                        <button id="closeDrawerBtn" class="px-3 py-1 rounded-lg bg-parchment-200 text-wood-dark text-xs font-bold hover:bg-parchment-300">
+                            關閉 ✕
+                        </button>
+                    </div>
+
+                    <!-- 詳情內容容器 (由 JS 動態填入) -->
+                    <div id="detailContent" class="p-5 sm:p-6 overflow-y-auto flex-grow">
+                        <!-- 預設空狀態 -->
+                        <div class="text-center py-10 px-4">
+                            <div class="text-5xl mb-3">🗺️</div>
+                            <h3 class="font-serif text-lg font-bold text-wood-dark mb-1">點擊任意節點查看攻略</h3>
+                            <p class="text-sm text-wood leading-relaxed">
+                                從上方「新手起手式」開始，或點擊下方四大流派的任一項目，這裡會立即顯示準備條件、重點步驟與小撇步！
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 詳情底部動作列 -->
+                    <div id="detailFooter" class="hidden px-5 sm:px-6 py-4 bg-parchment-100 border-t-2 border-wood-light/20 flex items-center justify-between gap-3">
+                        <button id="toggleCompleteBtn" class="game-btn flex-grow py-2.5 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 border-b-4 transition-all">
+                            <span id="completeBtnIcon">☐</span>
+                            <span id="completeBtnText">標記為已完成 / 有興趣</span>
+                        </button>
+                    </div>
+
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- 頁尾註明 -->
+    <footer class="mt-10 border-t-2 border-wood-light/25 bg-parchment-100/80 py-5 px-4 text-center">
+        <p class="text-xs sm:text-sm text-wood font-medium">
+            此為互動導覽原型，可依據實際伺服器設定替換各節點內文與連結。
+        </p>
+        <p class="text-[11px] text-wood-light mt-1">
+            進度將自動儲存於瀏覽器本地端（localStorage），重新整理頁面也不會遺失。
+        </p>
+    </footer>
+
+    <!-- 提示訊息 Toast (不使用 alert) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-wood-dark text-parchment-50 text-xs sm:text-sm font-bold shadow-lg opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
+        <span id="toastIcon">✅</span>
+        <span id="toastMsg">訊息內容</span>
+    </div>
+
+    <script>
+        // ============================================================
+        // 1. 攻略樹狀圖資料結構 (可自行替換實際伺服器連結與攻略文字)
+        // ============================================================
+        const GUIDE_DATA = {
+            main: {
+                id: 'main',
+                title: '新手起手式（共同主線）',
+                faction: '共同主線',
+                factionColor: 'amber',
+                badgeClass: 'bg-amberGold/20 text-amberGold-dark border-amberGold/40',
+                icon: '🔥',
+                goal: '熟悉遊戲登入、創角、領取免費資源與基礎練等動線，確保不走冤枉路。',
+                rating: '★★★★★',
+                prep: ['確認網路環境與遊戲主程式版本', '先決定想玩的定位（攻人 / 敏人 / 體人 / 補師）'],
+                steps: [
+                    '點擊下方 5 個子項目依序完成新手開局流程。',
+                    '建議先把免費禮包與新手裝備領完再去掛機。',
+                    '遇到不懂的指令可直接查看「常用介面與基礎指令」。'
+                ],
+                tip: '【可替換區塊】這裡可以放伺服器的官方下載頁連結、DC 邀請連結或客服表單網址。',
+                children: [
+                    {
+                        id: 'main-download',
+                        title: '下載與登入教學',
+                        icon: '📥',
+                        goal: '完成主程式安裝、帳號註冊與順利進入遊戲。',
+                        rating: '★★★★★',
+                        prep: ['預留足夠硬碟空間', '準備常用信箱註冊帳號'],
+                        steps: [
+                            '從官方公告下載最新整合包並解壓縮（建議路徑不要有中文）。',
+                            '如防毒軟體誤報，請將遊戲資料夾加入信任白名單。',
+                            '開啟登入器完成更新，輸入帳號密碼即可進入尼斯大陸。'
+                        ],
+                        tip: '【可替換區塊】若伺服器有雙開限制或特定解析度設定，可在此補充說明。'
+                    },
+                    {
+                        id: 'main-create',
+                        title: '開局創角建議',
+                        icon: '🧑‍🎤',
+                        goal: '選出適合自己的出生村落、屬性與初期點數配置。',
+                        rating: '★★★★★',
+                        prep: ['思考自己偏好單刷農怪還是團隊打架'],
+                        steps: [
+                            '出生村落建議選擇交通方便、NPC 集中的村莊（如薩姆吉爾或瑪麗娜絲）。',
+                            '初期屬性推薦「全地」或「風地」，對前期任務與生存較友善。',
+                            '人物配點可參考新手懶人包（例如：體/敏/攻均衡，日後可再洗點）。'
+                        ],
+                        tip: '【可替換區塊】可貼上本服是否有「轉生獎勵」或「免費洗點次數」的說明。'
+                    },
+                    {
+                        id: 'main-gift',
+                        title: '免費禮包領取',
+                        icon: '🎁',
+                        goal: '領滿新手啟動資金、坐騎、經驗加倍與起步戰寵。',
+                        rating: '★★★★★',
+                        prep: ['確認背包至少有 8 格以上空位'],
+                        steps: [
+                            '前往新手村大長老或福利 NPC 處輸入兌換碼領取新手禮包。',
+                            '領取限時/永久新手騎寵與初期實用裝備。',
+                            '別忘了到 Discord 或官網簽到區領取每日/每週免費福利。'
+                        ],
+                        tip: '【可替換區塊】在此填入實際禮包碼，例如：NEWBIE2026、MOON888。'
+                    },
+                    {
+                        id: 'main-leveling',
+                        title: '基本練等路線',
+                        icon: '📈',
+                        goal: '有效率地提升人物與戰寵等級，解鎖更多副本與活動。',
+                        rating: '★★★★☆',
+                        prep: ['確認自動補血/氣力設定與經驗加倍道具'],
+                        steps: [
+                            'Lv.1 ~ Lv.30：新手村外圍或阿布洞窟快速熱身。',
+                            'Lv.30 ~ Lv.80：前往龜洞、海底洞窟或海主人區域練功。',
+                            'Lv.80 以上：組隊前往英雄島、火山或伺服器專屬快速練功圖。'
+                        ],
+                        tip: '【可替換區塊】可依照本服經驗倍率，調整實際推薦的地圖座標與怪物等級。'
+                    },
+                    {
+                        id: 'main-ui',
+                        title: '常用介面與基礎指令',
+                        icon: '⌨️',
+                        goal: '掌握快捷鍵、內掛設定與交易擺攤的基本操作。',
+                        rating: '★★★★☆',
+                        prep: ['打開遊戲內的「幫助」或「外掛設定」分頁'],
+                        steps: [
+                            '熟記快捷鍵：物品欄、寵物欄、組隊、家族介面與世界地圖。',
+                            '設定自動戰鬥（AI 技能順序、HP/MP 低於幾% 自動補血）。',
+                            '學習基礎聊天指令（密語、家族頻道、買賣頻道、回紀錄點）。'
+                        ],
+                        tip: '【可替換區塊】可放入本服自訂指令清單，例如 /home、/vip、/drop 等。'
+                    }
+                ]
+            }
+        };
+
+        const FACTIONS = [
+            {
+                id: 'faction-pvp',
+                title: '戰鬥競技派',
+                subtitle: '熱血打架、拚強度',
+                icon: '⚔️',
+                theme: {
+                    border: 'border-red-700',
+                    headerBg: 'bg-gradient-to-r from-red-700 to-amber-700',
+                    badge: 'bg-red-100 text-red-800 border-red-300',
+                    itemBorder: 'border-red-200 hover:border-red-500 hover:bg-red-50/70',
+                    accentText: 'text-red-800'
+                },
+                children: [
+                    {
+                        id: 'pvp-manor',
+                        title: '家族莊園戰、水晶戰',
+                        icon: '🛡️',
+                        goal: '與家族夥伴配合搶下莊園與水晶，享受團隊策略對抗與榮譽獎勵。',
+                        rating: '★★★★★',
+                        prep: ['加入一個活躍家族並進 DC 語音', '備妥抗異常精靈、復活藥與頂級料理'],
+                        steps: [
+                            '確認每週莊園戰與水晶戰的報名與開戰時間。',
+                            '配合指揮官調整出場陣容（合擊隊、控場隊、補血輔助隊）。',
+                            '戰前檢查騎寵忠誠度、裝備耐久與隊伍敏序配置。'
+                        ],
+                        tip: '【可替換區塊】在此補充本服莊園戰時間表、參戰獎勵與禁止攜帶的道具規則。'
+                    },
+                    {
+                        id: 'pvp-event',
+                        title: '官方不定期活動',
+                        icon: '🥊',
+                        goal: '參與「拳上、天空競技、臨時線上活動」等特殊賽事，贏取限定稱號與稀有獎品。',
+                        rating: '★★★★☆',
+                        prep: ['隨時關注 DC 公告區與遊戲跑馬燈', '準備 1~2 隻單挑或限規專用戰寵'],
+                        steps: [
+                            '留意「拳上」1v1 或限制寵物條件的趣味擂台規則。',
+                            '天空競技場記得準時進場排隊，善用地形與屬性克制。',
+                            'GM 臨時線上活動（如躲貓貓、答題、搶答）通常零門檻，有空必參加！'
+                        ],
+                        tip: '【可替換區塊】可放上歷屆冠軍名單或最近一次官方活動的規則連結。'
+                    },
+                    {
+                        id: 'pvp-pet',
+                        title: '培養戰寵、拚覺醒技能與成長',
+                        icon: '🔥',
+                        goal: '篩選極品成長率戰寵，透過覺醒、練技與裝備打造最強夥伴。',
+                        rating: '★★★★★',
+                        prep: ['熟悉本服寵物成長計算機/評價標準', '囤積覺醒石與技能學習素材'],
+                        steps: [
+                            '挑選合適的主力戰寵（如機暴、人狼、融合寵或活動神獸）。',
+                            '透過洗成長、吃果實或轉生提升四圍上限，拚出高評價！',
+                            '解鎖並測試「覺醒技能」搭配，找出最契合自己流派的連招。'
+                        ],
+                        tip: '【可替換區塊】可貼上熱門戰寵排行榜或覺醒技能效果對照表。'
+                    }
+                ]
+            },
+            {
+                id: 'faction-pve',
+                title: '副本挑戰派',
+                subtitle: '農裝、刷關卡、拚榜單',
+                icon: '🏰',
+                theme: {
+                    border: 'border-teal-700',
+                    headerBg: 'bg-gradient-to-r from-teal-700 to-cyan-800',
+                    badge: 'bg-teal-100 text-teal-800 border-teal-300',
+                    itemBorder: 'border-teal-200 hover:border-teal-500 hover:bg-teal-50/70',
+                    accentText: 'text-teal-800'
+                },
+                children: [
+                    {
+                        id: 'pve-dungeon',
+                        title: '各式副本（魔王刷樓、英雄戰場、天空副本）',
+                        icon: '🗼',
+                        goal: '穩定通關高難度副本，穩定產出畢業裝備、核心材料與稀有寶箱。',
+                        rating: '★★★★★',
+                        prep: ['湊齊 5 人穩定固定隊伍（建議含補師與控場）', '確認各副本冷卻時間（CD）'],
+                        steps: [
+                            '魔王刷樓：掌握每層 Boss 弱點屬性，避免無效合擊浪費回合。',
+                            '英雄戰場：注意怪物反傷或高爆發技能，適時防禦與開精靈。',
+                            '天空副本：優先清理輔助怪，分配好補氣與復活順序。'
+                        ],
+                        tip: '【可替換區塊】可補充各副本的入場 NPC 座標、次數重置時間與掉落清單。'
+                    },
+                    {
+                        id: 'pve-ranking',
+                        title: '活動寵物、寵物沖榜、跑環',
+                        icon: '🏆',
+                        goal: '透過每週跑環與限時活動衝刺排行榜，拿回絕版寵物與榮耀徽章。',
+                        rating: '★★★★☆',
+                        prep: ['事先囤積跑環常用道具與素材', '規劃每天固定練寵與解任務的時段'],
+                        steps: [
+                            '每日跑環任務盡量不斷簽，連續完成常有額外好禮。',
+                            '活動寵物推出期間，集中資源刷活動點數或碎片兌換。',
+                            '參與寵物沖榜時，密切留意截止時間與榜單分數差距。'
+                        ],
+                        tip: '【可替換區塊】在此放上本季活動寵物兌換截止日與跑環懶人包。'
+                    }
+                ]
+            },
+            {
+                id: 'faction-eco',
+                title: '農夫賺錢派',
+                subtitle: '白手起家、經濟導向',
+                icon: '💰',
+                theme: {
+                    border: 'border-amber-600',
+                    headerBg: 'bg-gradient-to-r from-amber-600 to-yellow-700',
+                    badge: 'bg-amber-100 text-amber-900 border-amber-300',
+                    itemBorder: 'border-amber-200 hover:border-amber-500 hover:bg-amber-50/70',
+                    accentText: 'text-amber-800'
+                },
+                children: [
+                    {
+                        id: 'eco-reputation',
+                        title: '練寵賺聲望、賣石幣',
+                        icon: '🪙',
+                        goal: '透過穩定產出聲望與石幣，在玩家市場中累積第一桶金。',
+                        rating: '★★★★★',
+                        prep: ['多開幾支輔助/倉庫小號', '觀察市場擺攤物價與熱門需求'],
+                        steps: [
+                            '利用高效率練功點批量練寵，換取聲望或直接出售成品寵。',
+                            '刷取高賣價素材或金幣袋，累積足夠石幣。',
+                            '在安全交易區或 DC 交易頻道合理定價，建立良好信用。'
+                        ],
+                        tip: '【可替換區塊】提醒玩家注意官方交易規範與防詐騙宣導，避免私下交易受騙。'
+                    },
+                    {
+                        id: 'eco-materials',
+                        title: '收集材料（漂流瓶、雙頭狼材料、靈石）',
+                        icon: '🧪',
+                        goal: '鎖定市場長期缺貨的高價值材料，成為伺服器不可或缺的供應商。',
+                        rating: '★★★★☆',
+                        prep: ['整理一份常用材料掉落表', '確認背包與倉庫分類空間'],
+                        steps: [
+                            '漂流瓶：掌握刷新時段與海岸線/特定地點的巡邏路線。',
+                            '雙頭狼材料：組隊刷怪效率最高，可搭配掉寶加倍道具。',
+                            '靈石：高階裝備與寵物強化剛需，趁價格低谷囤貨、活動期出售。'
+                        ],
+                        tip: '【可替換區塊】可列出目前 DC 群內最熱門的收購價格區間供新手參考。'
+                    }
+                ]
+            },
+            {
+                id: 'faction-casual',
+                title: '休閒收集派',
+                subtitle: '情懷、放鬆、全圖鑑',
+                icon: '💖',
+                theme: {
+                    border: 'border-emerald-700',
+                    headerBg: 'bg-gradient-to-r from-emerald-700 to-teal-700',
+                    badge: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+                    itemBorder: 'border-emerald-200 hover:border-emerald-500 hover:bg-emerald-50/70',
+                    accentText: 'text-emerald-800'
+                },
+                children: [
+                    {
+                        id: 'casual-memory',
+                        title: '回憶石器：收集以前想要卻沒拿到的經典寵物',
+                        icon: '🦕',
+                        goal: '彌補童年遺憾，把紅暴、機暴、藍人龍、老虎等夢幻寵物通通帶回家。',
+                        rating: '★★★★★',
+                        prep: ['列一張自己的「童年願望清單」', '享受慢慢尋寶與抓寵的樂趣'],
+                        steps: [
+                            '重新走訪記憶中的經典地圖（加加村、達那村、卡魯它那）。',
+                            '了解現在如何透過任務或捕捉取得當年買不起的夢幻寵。',
+                            '抓到喜歡的高顏值寵物後，拍照截圖分享到 DC 曬寵區！'
+                        ],
+                        tip: '【可替換區塊】這條路線完全沒有強度壓力，玩得開心就是最強！'
+                    },
+                    {
+                        id: 'casual-master',
+                        title: '學小智一樣走向「寵物收集大師」',
+                        icon: '🎓',
+                        goal: '挑戰解鎖遊戲內所有寵物圖鑑，收集冷門、可愛與限定色寵物。',
+                        rating: '★★★★☆',
+                        prep: ['打開遊戲內的「寵物圖鑑」追蹤缺漏項目', '常備捕獸網或空寵物欄'],
+                        steps: [
+                            '依照區域分批收集：從新手村周邊一路收服到英雄島與天空島。',
+                            '收集不同屬性與造型的同系寵物（例如：蒐集齊全色系烏力/加美）。',
+                            '達成圖鑑里程碑後，記得領取專屬收集成就獎勵或稱號。'
+                        ],
+                        tip: '【可替換區塊】可在此舉辦「圖鑑收集大賽」或貼上稀有隱藏寵出沒提示。'
+                    },
+                    {
+                        id: 'casual-relax',
+                        title: '練女寵、培養感情、看風景放鬆',
+                        icon: '🌸',
+                        goal: '下班下課後的療癒時光，帶著喜歡的女寵四處逛街聊天看風景。',
+                        rating: '★★★★★',
+                        prep: ['泡一杯喜歡的飲料', '調整好遊戲BGM與舒適的畫面亮度'],
+                        steps: [
+                            '挑選一隻最對眼的女寵，取一個專屬暱稱並好好餵食維持滿忠誠度。',
+                            '帶著她前往沙灘、瀑布、森林秘境或夜景地圖拍照打卡。',
+                            '在村莊廣場跟其他原始人聊天、發呆，享受輕鬆的社群氛圍。'
+                        ],
+                        tip: '【可替換區塊】歡迎把你的「絕美打卡座標」分享在主播月月的 DC 閒聊區！'
+                    }
+                ]
+            }
+        ];
+
+        // 建立快速查詢索引 Map (id -> node物件)
+        const NODE_MAP = new Map();
+        NODE_MAP.set(GUIDE_DATA.main.id, { ...GUIDE_DATA.main, isCategory: true });
+        // 總共可標記完成的葉節點數量與步驟 Checklist 總數
+        const ALL_LEAF_IDS = [
+            ...GUIDE_DATA.main.children.map(c => c.id),
+            ...FACTIONS.flatMap(f => f.children.map(c => c.id))
+        ];
+
+        const ALL_STEP_KEYS = [];
+        NODE_MAP.forEach((node, id) => {
+            if (Array.isArray(node.steps)) {
+                node.steps.forEach((_, idx) => {
+                    ALL_STEP_KEYS.push(`${id}::${idx}`);
+                });
+            }
+        });
+
+        // ============================================================
+        // 2. 狀態管理與 localStorage 持久化
+        // ============================================================
+        const STORAGE_KEY = 'stoneage_guide_progress_v1';
+        const STEPS_STORAGE_KEY = 'stoneage_guide_steps_v1';
+        let completedSet = new Set();
+        let completedStepsSet = new Set();
+        let selectedNodeId = 'main';
+
+        function loadProgress() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const arr = JSON.parse(saved);
+                    if (Array.isArray(arr)) {
+                        completedSet = new Set(arr.filter(id => NODE_MAP.has(id)));
+                    }
+                }
+                const savedSteps = localStorage.getItem(STEPS_STORAGE_KEY);
+                if (savedSteps) {
+                    const stepArr = JSON.parse(savedSteps);
+                    if (Array.isArray(stepArr)) {
+                        completedStepsSet = new Set(stepArr.filter(k => ALL_STEP_KEYS.includes(k)));
+                    }
+                }
+            } catch (e) {
+                console.warn('無法讀取 localStorage 進度', e);
+            }
+        }
+
+        function saveProgress() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify([...completedSet]));
+                localStorage.setItem(STEPS_STORAGE_KEY, JSON.stringify([...completedStepsSet]));
+            } catch (e) {
+                console.warn('無法儲存 localStorage 進度', e);
+            }
+        }
+
+        function showToast(msg, icon = '✅') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            document.getElementById('toastIcon').textContent = icon;
+            toast.classList.remove('opacity-0', 'translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-2');
+            }, 2200);
+        }
+
+        // ============================================================
+        // 3. 畫面渲染函式
+        // ============================================================
+        function renderMainChildren() {
+            const container = document.querySelector('#branch-main > div');
+            container.innerHTML = GUIDE_DATA.main.children.map(item => {
+                const isDone = completedSet.has(item.id);
+                const isActive = selectedNodeId === item.id;
+                return `
+                    <button 
+                        type="button"
+                        data-node-id="${item.id}"
+                        class="leaf-node group text-left p-3 rounded-xl border-2 transition-all duration-200 flex items-start gap-2.5 bg-white/90 hover:bg-amber-50/80 ${isActive ? 'border-amberGold ring-2 ring-amberGold/30 shadow-md' : 'border-parchment-300 hover:border-amberGold-light shadow-sm'}"
+                    >
+                        <span class="text-lg flex-shrink-0 mt-0.5">${item.icon}</span>
+                        <div class="min-w-0 flex-grow">
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="text-xs sm:text-[13px] font-bold text-wood-dark leading-snug group-hover:text-amberGold-dark">${item.title}</span>
+                                <span class="status-dot flex-shrink-0 text-xs" title="${isDone ? '已完成' : '未完成'}">${isDone ? '✅' : ''}</span>
+                            </div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderFactions() {
+            const container = document.getElementById('factionsContainer');
+            container.innerHTML = FACTIONS.map(faction => {
+                const total = faction.children.length;
+                const doneCount = faction.children.filter(c => completedSet.has(c.id)).length;
+                return `
+                    <article class="bg-parchment-50 rounded-2xl border-3 ${faction.theme.border} shadow-node overflow-hidden flex flex-col" style="border-width: 3px;">
+                        <!-- 流派標題列 (可點擊展開/收合) -->
+                        <div class="${faction.theme.headerBg} text-white px-4 py-3.5 flex items-center justify-between gap-2 cursor-pointer toggle-faction-header" data-target="branch-${faction.id}">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="text-2xl flex-shrink-0 drop-shadow-sm">${faction.icon}</span>
+                                <div class="min-w-0">
+                                    <h3 class="font-serif text-base sm:text-lg font-black tracking-wide truncate">${faction.title}</h3>
+                                    <p class="text-[11px] sm:text-xs text-white/90 font-medium truncate">${faction.subtitle}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 flex-shrink-0">
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-black/25 backdrop-blur-xs">
+                                    ${doneCount}/${total}
+                                </span>
+                                <button 
+                                    type="button" 
+                                    class="toggle-branch-btn w-7 h-7 rounded-lg bg-white/20 hover:bg-white/30 flex items-center justify-center text-xs font-bold transition-colors"
+                                    data-target="branch-${faction.id}"
+                                    aria-label="展開或收合${faction.title}"
+                                >
+                                    <span class="chevron transition-transform duration-300">▼</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 流派子項目清單 -->
+                        <div id="branch-${faction.id}" class="tree-branch-transition branch-expanded p-3.5 flex-grow">
+                            <div class="space-y-2.5">
+                                ${faction.children.map(item => {
+                                    const isDone = completedSet.has(item.id);
+                                    const isActive = selectedNodeId === item.id;
+                                    return `
+                                        <button 
+                                            type="button"
+                                            data-node-id="${item.id}"
+                                            class="leaf-node w-full text-left p-3 rounded-xl border-2 transition-all duration-200 flex items-center justify-between gap-3 bg-white ${faction.theme.itemBorder} ${isActive ? 'ring-2 ring-amberGold border-amberGold shadow-md bg-amber-50/40' : 'shadow-sm'}"
+                                        >
+                                            <div class="flex items-center gap-2.5 min-w-0">
+                                                <span class="w-8 h-8 rounded-lg bg-parchment-100 border border-parchment-300 flex items-center justify-center text-lg flex-shrink-0">${item.icon}</span>
+                                                <span class="text-xs sm:text-sm font-bold text-wood-dark leading-snug">${item.title}</span>
+                                            </div>
+                                            <div class="flex items-center gap-1.5 flex-shrink-0">
+                                                ${isDone ? '<span class="text-sm" title="已完成/有興趣">✅</span>' : '<span class="text-xs font-bold text-wood-light">→</span>'}
+                                            </div>
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function renderDetailPanel(nodeId, openMobileDrawer = false) {
+            const node = NODE_MAP.get(nodeId);
+            if (!node) return;
+
+            selectedNodeId = nodeId;
+            const detailContent = document.getElementById('detailContent');
+            const detailFooter = document.getElementById('detailFooter');
+
+            const isDone = completedSet.has(nodeId);
+            const isLeaf = ALL_LEAF_IDS.includes(nodeId);
+
+            // 內容區塊 HTML
+            detailContent.innerHTML = `
+                <div class="space-y-5">
+                    <!-- 頂部標籤與標題 -->
+                    <div>
+                        <div class="flex items-center flex-wrap gap-2 mb-2">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border ${node.badgeClass}">
+                                ${node.faction}
+                            </span>
+                            <span class="text-xs font-bold text-amberGold-dark tracking-wider" title="推薦指數">
+                                推薦：${node.rating}
+                            </span>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-parchment-100 border-2 border-wood-light/40 flex items-center justify-center text-2xl flex-shrink-0 shadow-sm">
+                                ${node.icon}
+                            </div>
+                            <h2 class="font-serif text-xl font-black text-wood-dark leading-snug pt-1">
+                                ${node.title}
+                            </h2>
+                        </div>
+                    </div>
+
+                    <!-- 核心目標 -->
+                    <div class="p-3.5 rounded-2xl bg-parchment-100 border border-wood-light/30">
+                        <h4 class="text-xs font-black text-wood uppercase tracking-wider mb-1">🎯 核心目標</h4>
+                        <p class="text-sm text-wood-dark font-medium leading-relaxed">${node.goal}</p>
+                    </div>
+
+                    <!-- 準備條件 -->
+                    <div>
+                        <h4 class="text-xs font-black text-wood uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            🎒 準備條件
+                        </h4>
+                        <ul class="space-y-1.5">
+                            ${node.prep.map(p => `
+                                <li class="text-sm text-wood-dark flex items-start gap-2">
+                                    <span class="text-forest font-bold mt-0.5">•</span>
+                                    <span>${p}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+
+                    <!-- 重點步驟 Checklist -->
+                    <div>
+                        <h4 class="text-xs font-black text-wood uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            📋 重點步驟 Checklist（勾選自動儲存進度）
+                        </h4>
+                        <div class="space-y-2">
+                            ${node.steps.map((s, idx) => {
+                                const stepKey = `${nodeId}::${idx}`;
+                                const isChecked = completedStepsSet.has(stepKey);
+                                return `
+                                <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border ${isChecked ? 'border-forest bg-emerald-50/40' : 'border-parchment-300'} hover:border-forest-light cursor-pointer transition-colors">
+                                    <input type="checkbox" class="step-checkbox mt-1 w-4 h-4 accent-forest rounded cursor-pointer flex-shrink-0" data-step-key="${stepKey}" ${isChecked ? 'checked' : ''}>
+                                    <span class="text-sm ${isChecked ? 'text-stone line-through' : 'text-wood-dark'} leading-relaxed"><strong class="text-forest-dark">${idx + 1}.</strong> ${s}</span>
+                                </label>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+
+                    <!-- 攻略筆記 / 自訂擴充區 -->
+                    <div class="p-4 rounded-2xl bg-amberGold/15 border-2 border-dashed border-amberGold/60">
+                        <h4 class="text-xs font-black text-amberGold-dark mb-1 flex items-center gap-1.5">
+                            💡 攻略筆記 / 自訂擴充區
+                        </h4>
+                        <p class="text-xs sm:text-sm text-wood-dark leading-relaxed">${node.tip}</p>
+                    </div>
+                </div>
+            `;
+
+            // 底部標記完成按鈕 (僅子項目可追蹤進度)
+            if (isLeaf) {
+                detailFooter.classList.remove('hidden');
+                const btn = document.getElementById('toggleCompleteBtn');
+                const iconEl = document.getElementById('completeBtnIcon');
+                const textEl = document.getElementById('completeBtnText');
+                if (isDone) {
+                    btn.className = 'game-btn flex-grow py-2.5 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 border-b-4 bg-forest text-white border-forest-dark hover:bg-forest-light';
+                    iconEl.textContent = '✅';
+                    textEl.textContent = '已完成／已加入興趣清單';
+                } else {
+                    btn.className = 'game-btn flex-grow py-2.5 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 border-b-4 bg-amberGold text-wood-dark border-amberGold-dark hover:bg-amberGold-light';
+                    iconEl.textContent = '☐';
+                    textEl.textContent = '標記為已完成 / 有興趣';
+                }
+            } else {
+                detailFooter.classList.add('hidden');
+            }
+
+            // 重新渲染樹狀節點高亮狀態
+            renderMainChildren();
+            renderFactions();
+            applySearchHighlight(); // 保持搜尋高亮
+
+            // 手機/平板開啟抽屜
+            if (openMobileDrawer && window.innerWidth < 1280) {
+                openDrawer();
+            }
+        }
+
+        function updateProgressUI() {
+            const total = ALL_STEP_KEYS.length;
+            const done = completedStepsSet.size;
+            const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+            document.getElementById('progressText').textContent = `已完成 ${done} / ${total} 個步驟 (${pct}%)`;
+            document.getElementById('progressBar').style.width = `${pct}%`;
+        }
+
+        // ============================================================
+        // 4. 展開 / 收合與抽屜控制
+        // ============================================================
+        function toggleBranch(targetId, forceState = null) {
+            const el = document.getElementById(targetId);
+            if (!el) return;
+            const isCurrentlyExpanded = el.classList.contains('branch-expanded');
+            const shouldExpand = forceState !== null ? forceState : !isCurrentlyExpanded;
+
+            if (shouldExpand) {
+                el.classList.remove('branch-collapsed');
+                el.classList.add('branch-expanded');
+            } else {
+                el.classList.remove('branch-expanded');
+                el.classList.add('branch-collapsed');
+            }
+
+            // 同步更新箭頭方向
+            document.querySelectorAll(`[data-target="${targetId}"] .chevron`).forEach(chev => {
+                chev.style.transform = shouldExpand ? 'rotate(0deg)' : 'rotate(-90deg)';
+            });
+        }
+
+        function openDrawer() {
+            const backdrop = document.getElementById('detailPanelBackdrop');
+            const card = document.getElementById('detailPanelCard');
+            backdrop.classList.remove('hidden');
+            // 強制重繪後執行動畫
+            requestAnimationFrame(() => {
+                card.classList.remove('drawer-exit');
+                card.classList.add('drawer-enter');
+            });
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDrawer() {
+            const backdrop = document.getElementById('detailPanelBackdrop');
+            const card = document.getElementById('detailPanelCard');
+            card.classList.remove('drawer-enter');
+            card.classList.add('drawer-exit');
+            setTimeout(() => {
+                if (window.innerWidth < 1280) {
+                    backdrop.classList.add('hidden');
+                }
+                document.body.style.overflow = '';
+            }, 250);
+        }
+
+        // ============================================================
+        // 5. 關鍵字搜尋與高亮篩選
+        // ============================================================
+        function applySearchHighlight() {
+            const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
+            const clearBtn = document.getElementById('clearSearchBtn');
+            const statusBox = document.getElementById('searchStatus');
+            const statusText = document.getElementById('searchStatusText');
+
+            // 清除舊的高亮
+            document.querySelectorAll('.search-match').forEach(el => el.classList.remove('search-match'));
+
+            if (!keyword) {
+                clearBtn.classList.add('hidden');
+                statusBox.classList.add('hidden');
+                return;
+            }
+
+            clearBtn.classList.remove('hidden');
+            let matchCount = 0;
+            const matchedBranches = new Set();
+
+            NODE_MAP.forEach((node, id) => {
+                const searchable = [
+                    node.title,
+                    node.goal,
+                    node.faction,
+                    ...(node.prep || []),
+                    ...(node.steps || []),
+                    node.tip || ''
+                ].join(' ').toLowerCase();
+
+                if (searchable.includes(keyword)) {
+                    const btn = document.querySelector(`[data-node-id="${id}"]`);
+                    if (btn) {
+                        btn.classList.add('search-match');
+                        matchCount++;
+                        if (node.parentId) {
+                            matchedBranches.add(`branch-${node.parentId}`);
+                        }
+                    }
+                }
+            });
+
+            // 自動展開有命中結果的流派分枝
+            matchedBranches.forEach(branchId => toggleBranch(branchId, true));
+
+            statusBox.classList.remove('hidden');
+            statusText.textContent = matchCount > 0 
+                ? `找到 ${matchCount} 個與「${keyword}」相關的攻略節點（已為您自動展開並高亮標記）`
+                : `找不到與「${keyword}」相符的項目，試試搜尋「靈石」、「莊園」或「女寵」。`;
+        }
+
+        // ============================================================
+        // 6. 事件監聽綁定
+        // ============================================================
+        document.addEventListener('click', (e) => {
+            // 點擊展開/收合按鈕或流派標題列
+            const toggleBtn = e.target.closest('.toggle-branch-btn, .toggle-faction-header');
+            if (toggleBtn) {
+                e.stopPropagation();
+                const targetId = toggleBtn.getAttribute('data-target');
+                toggleBranch(targetId);
+                return;
+            }
+
+            // 點擊主線根節點
+            const mainNode = e.target.closest('#node-main');
+            if (mainNode && !e.target.closest('.leaf-node')) {
+                renderDetailPanel('main', true);
+                return;
+            }
+
+            // 點擊任一子項目葉節點
+            const leafNode = e.target.closest('.leaf-node');
+            if (leafNode) {
+                const nodeId = leafNode.getAttribute('data-node-id');
+                renderDetailPanel(nodeId, true);
+                return;
+            }
+        });
+
+        // 標記完成/取消按鈕
+        document.getElementById('toggleCompleteBtn').addEventListener('click', () => {
+            if (!selectedNodeId || !ALL_LEAF_IDS.includes(selectedNodeId)) return;
+            if (completedSet.has(selectedNodeId)) {
+                completedSet.delete(selectedNodeId);
+                showToast('已取消標記', 'ℹ️');
+            } else {
+                completedSet.add(selectedNodeId);
+                showToast('太棒了！已加入完成/興趣清單', '🎉');
+            }
+            saveProgress();
+            updateProgressUI();
+            renderDetailPanel(selectedNodeId, false);
+        });
+
+        // 勾選重點步驟 Checklist 即時更新進度條與 localStorage
+        document.getElementById('detailContent').addEventListener('change', (e) => {
+            const cb = e.target.closest('.step-checkbox');
+            if (!cb) return;
+            const stepKey = cb.getAttribute('data-step-key');
+            const label = cb.closest('label');
+            const textSpan = label.querySelector('span');
+            if (cb.checked) {
+                completedStepsSet.add(stepKey);
+                label.classList.remove('border-parchment-300');
+                label.classList.add('border-forest', 'bg-emerald-50/40');
+                textSpan.classList.remove('text-wood-dark');
+                textSpan.classList.add('text-stone', 'line-through');
+            } else {
+                completedStepsSet.delete(stepKey);
+                label.classList.remove('border-forest', 'bg-emerald-50/40');
+                label.classList.add('border-parchment-300');
+                textSpan.classList.remove('text-stone', 'line-through');
+                textSpan.classList.add('text-wood-dark');
+            }
+            saveProgress();
+            updateProgressUI();
+        });
+
+        // 快捷按鈕：全部展開 / 全部收合 / 重置選擇
+        document.getElementById('expandAllBtn').addEventListener('click', () => {
+            toggleBranch('branch-main', true);
+            FACTIONS.forEach(f => toggleBranch(`branch-${f.id}`, true));
+            showToast('已展開所有流派分枝', '🌳');
+        });
+
+        document.getElementById('collapseAllBtn').addEventListener('click', () => {
+            toggleBranch('branch-main', false);
+            FACTIONS.forEach(f => toggleBranch(`branch-${f.id}`, false));
+            showToast('已收合所有流派分枝', '📦');
+        });
+
+        document.getElementById('resetBtn').addEventListener('click', () => {
+            document.getElementById('searchInput').value = '';
+            toggleBranch('branch-main', true);
+            FACTIONS.forEach(f => toggleBranch(`branch-${f.id}`, true));
+            renderDetailPanel('main', false);
+            applySearchHighlight();
+            showToast('已重置搜尋與選取狀態（保留探索進度）', '🔄');
+        });
+
+        // 搜尋事件
+        document.getElementById('searchInput').addEventListener('input', applySearchHighlight);
+        const clearSearch = () => {
+            document.getElementById('searchInput').value = '';
+            applySearchHighlight();
+        };
+        document.getElementById('clearSearchBtn').addEventListener('click', clearSearch);
+        document.getElementById('searchClearInline').addEventListener('click', clearSearch);
+
+        // 手機版詳情抽屜關閉事件
+        document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+        document.getElementById('detailPanelBackdrop').addEventListener('click', (e) => {
+            if (e.target.id === 'detailPanelBackdrop' && window.innerWidth < 1280) {
+                closeDrawer();
+            }
+        });
+
+        // 視窗縮放時確保桌機版右側面板顯示正確
+        window.addEventListener('resize', () => {
+            const backdrop = document.getElementById('detailPanelBackdrop');
+            const card = document.getElementById('detailPanelCard');
+            if (window.innerWidth >= 1280) {
+                backdrop.classList.remove('hidden');
+                card.classList.remove('drawer-exit');
+                document.body.style.overflow = '';
+            } else if (!backdrop.classList.contains('hidden')) {
+                backdrop.classList.add('hidden');
+            }
+        });
+
+        // 初始化啟動
+        window.addEventListener('DOMContentLoaded', () => {
+            loadProgress();
+            updateProgressUI();
+            renderMainChildren();
+            renderFactions();
+            renderDetailPanel('main', false);
+        });
+    </script>
+</body>
+</html>
