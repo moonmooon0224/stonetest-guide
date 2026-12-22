@@ -63,7 +63,16 @@
       font-size: 0.95rem;
       color: #e9e0cc;
       max-width: 720px;
-      margin: 0 auto 16px;
+      margin: 0 auto 14px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
     }
 
     .dc-banner {
@@ -76,6 +85,31 @@
       padding: 6px 14px;
       border-radius: 999px;
       font-size: 0.85rem;
+    }
+
+    .official-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f59e0b;
+      color: #1f2937;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 7px 16px;
+      border-radius: 999px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+      transition: all 0.2s ease;
+    }
+
+    .official-link-btn:hover {
+      background: #fbbf24;
+      transform: translateY(-1px);
+    }
+
+    .platform-meta {
+      font-size: 0.82rem;
+      color: #dfd4be;
       margin-bottom: 14px;
     }
 
@@ -184,7 +218,7 @@
       margin: 22px auto 40px;
       padding: 0 20px;
       display: grid;
-      grid-template-columns: 1fr 410px;
+      grid-template-columns: 1fr 430px;
       gap: 24px;
       align-items: start;
     }
@@ -195,7 +229,6 @@
       gap: 22px;
     }
 
-    /* Main Starter Box */
     .stage-card {
       background: var(--bg-card);
       border-radius: 18px;
@@ -355,7 +388,6 @@
       line-height: 1.45;
     }
 
-    /* Tree Connector */
     .connector {
       display: flex;
       flex-direction: column;
@@ -387,7 +419,6 @@
       gap: 18px;
     }
 
-    /* Detail Panel */
     .detail-panel {
       background: var(--bg-card);
       border: 2px solid var(--border);
@@ -477,7 +508,7 @@
     table.guide-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       margin-top: 6px;
       border-radius: 10px;
       overflow: hidden;
@@ -485,21 +516,22 @@
 
     table.guide-table th,
     table.guide-table td {
-      padding: 7px 10px;
+      padding: 7px 9px;
       border: 1px solid var(--border);
       text-align: left;
+      vertical-align: top;
     }
 
     table.guide-table th {
       background: #efe5d0;
       font-weight: 700;
+      white-space: nowrap;
     }
 
     table.guide-table tr:nth-child(even) td {
       background: #faf6ed;
     }
 
-    /* Checklist */
     .checklist {
       display: flex;
       flex-direction: column;
@@ -550,10 +582,21 @@
       font-size: 0.86rem;
       border-top: 1px solid var(--border);
       background: rgba(255, 253, 248, 0.7);
+      line-height: 1.8;
     }
 
     footer strong {
       color: var(--text);
+    }
+
+    footer a {
+      color: var(--main-color);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
     }
 
     @media (max-width: 1080px) {
@@ -572,9 +615,15 @@
 </head>
 <body>
   <header>
-    <div class="dc-banner">📌 詳細資訊、最新活動與數值調整，以「石頭天空島官方 DC 群」為主</div>
+    <div class="header-actions">
+      <div class="dc-banner">📌 詳細資訊、最新活動與數值調整，以「石頭天空島官方 DC 群」為主</div>
+      <a class="official-link-btn" href="https://linktr.ee/skyisland899" target="_blank" rel="noopener noreferrer">
+        🌐 前往石頭天空島官方傳送門
+      </a>
+    </div>
     <h1>《石器時代：石頭天空島》冒險路線樹狀圖</h1>
     <p>新手到老手分流指南 — 開局先走共同主線，五轉後依照你的興趣點開四大流派！</p>
+    <div class="platform-meta">支援 PC、iOS、安卓三端同步 ｜ 客服信箱：skystoneage@gmail.com</div>
     <div class="progress-wrap">
       <div class="progress-meta">
         <span>攻略步驟探索進度（自動儲存於本機瀏覽器）</span>
@@ -589,7 +638,7 @@
   <div class="toolbar">
     <div class="search-box">
       <span class="icon">🔍</span>
-      <input type="text" id="searchInput" placeholder="搜尋關鍵字：龜殼、79MM、靈石、一機五控、通天魔王、騎證..." />
+      <input type="text" id="searchInput" placeholder="搜尋關鍵字：寵物二轉、魔王刷樓、英雄戰場、火焰登峰、吉比、天空副本、79MM、騎證..." />
     </div>
     <div class="btn-group">
       <button class="ctrl-btn" id="expandAllBtn">全部展開</button>
@@ -599,9 +648,7 @@
   </div>
 
   <main class="workspace">
-    <section class="tree-canvas" id="treeCanvas">
-      <!-- Rendered by JS -->
-    </section>
+    <section class="tree-canvas" id="treeCanvas"></section>
 
     <aside class="detail-panel" id="detailPanel">
       <div class="detail-empty">
@@ -613,7 +660,8 @@
   </main>
 
   <footer>
-    整理維護：月月 ｜ <strong>詳細資訊、最新更新與活動規則，皆以「石頭天空島官方 DC 群」公告為主。</strong>
+    <div>整理維護：月月 ｜ 官方傳送門：<a href="https://linktr.ee/skyisland899" target="_blank" rel="noopener noreferrer">linktr.ee/skyisland899</a></div>
+    <div><strong>詳細資訊、最新更新與活動規則，皆以「石頭天空島官方 DC 群」公告為主。</strong></div>
   </footer>
 
   <script>
@@ -631,7 +679,7 @@
             icon: "🙋",
             title: "常見問題速查（Q&A）",
             desc: "開局方向、多開設定、離線掛機、經驗加倍與分線差異",
-            summary: "新手剛進入石頭天空島最常遇到的 14 個基礎問題，一次快速釐清不走冤枉路。",
+            summary: "新手剛進入石頭天空島最常遇到的基礎問題，一次快速釐清不走冤枉路。",
             callout: "練功請去「練功線（平日 5 倍 / 週末 8 倍）」；參加活動與互動請去「活動線」。",
             items: [
               "<strong>剛開始玩要做什麼？</strong>：先透過便捷傳送對應等級練功，完成 1.82 劇情任務 + 紅暴任務 + 四大洞窟，升到五轉 140 後開始弄裝備與寵物。",
@@ -742,7 +790,7 @@
             icon: "🛡️",
             title: "戰寵培養與裝備建議",
             desc: "覺醒技能、成長敏段與銅鐵／聖獸套裝配置",
-            summary: "競技向玩家的核心目標：打造主力戰寵並搭配高CP值裝備組合。",
+            summary: "競技向玩家的核心目標：打造主力戰寵並搭配高 CP 值裝備組合。",
             items: [
               "<strong>戰寵目標</strong>：練戰寵拚覺醒技能、拚成長、調整敏段搭配合擊與戰術。",
               "<strong>裝備配置建議</strong>：一般推薦<strong>上身銅鐵裝、下身聖獸套</strong>。"
@@ -750,6 +798,27 @@
             checklist: [
               "確定主力戰寵並培養覺醒技能與成長",
               "湊齊推薦裝備：上身銅鐵裝、下身聖獸套"
+            ]
+          },
+          {
+            id: "pet-rebirth-2",
+            icon: "🔥",
+            title: "寵物二轉系統說明",
+            desc: "突破成長極限！一代／二代女寵規則、騎乘限制與突破祝福提醒",
+            summary: "天空島寵物二轉系統讓心愛戰寵突破極限，但二轉後將不可騎乘，培養前請先規劃好定位。",
+            callout: "⚠️ 重要提醒：所有「二轉寵物皆不可騎乘」！且已使用「突破石」的寵物，須先清空所有「突破祝福」才能進行二轉。",
+            items: [
+              "<strong>轉生規則</strong>：一代女人寵僅可用於 0 轉寵物；二代女人寵僅可用於 1 轉寵物（不可用於 0 轉）。每隻寵物最多二轉，完成後回到 1 級重新培養。",
+              "<strong>成長規則</strong>：二轉將繼承一轉的成長成果，轉生成長具有隨機性。",
+              "<strong>騎乘限制</strong>：0 轉及 1 轉寵物維持原有騎乘資格；所有二轉寵物皆不可騎乘。",
+              "<strong>二代女人寵來源 ① 天空副本</strong>：第五樓（5F）有機率掉落「79等二代女人盒」。",
+              "<strong>二代女人寵來源 ② 單人魔王副本</strong>：第五樓（5F）有機率掉落「79等二代女人盒」。",
+              "<strong>二代女人寵來源 ③ 討伐狼王副本</strong>：每個人物每日最多挑戰 2 次，每次成功必定獲得「1等二代女人盒」×1。"
+            ],
+            checklist: [
+              "確認目標寵物未來定位（保留 1 轉騎乘 vs 追求 2 轉戰力）",
+              "確認寵物已清空所有「突破祝福」狀態",
+              "透過討伐狼王（每日 2 次）或天空／魔王 5F 取得二代女人盒"
             ]
           }
         ]
@@ -763,37 +832,143 @@
         tagColor: "#0e7490",
         nodes: [
           {
-            id: "dungeons-list",
-            icon: "🏰",
-            title: "熱門副本與日常沖榜",
-            desc: "魔王刷樓、英雄戰場、天空副本、火焰登峰、跑環 300 環",
-            summary: "喜歡挑戰關卡、農裝備與拚排行榜的玩家，可以每天安排這幾項核心內容。",
-            items: [
-              "<strong>各式副本</strong>：魔王刷樓、英雄戰場、天空副本、火焰登峰（可獲得各類騎證）。",
-              "<strong>活動與任務</strong>：幸運寵物活動、寵物沖榜、跑環 300 環。"
-            ],
-            checklist: [
-              "體驗魔王刷樓／英雄戰場／天空副本／火焰登峰",
-              "參與當期寵物沖榜或跑環 300 環"
-            ]
-          },
-          {
             id: "crystal-tower",
             icon: "💎",
-            title: "水晶用途與《通天魔王》",
-            desc: "綁定版金幣定位、無盡塔規則與每週海量水晶獎勵",
+            title: "無盡塔《通天魔王》與水晶",
+            desc: "漁薩醫院 (21,14)｜五轉 140 免門票單人挑戰，每週結算海量水晶",
             summary: "水晶在石頭天空島等同於「綁定版的金幣」，是中後期提升戰力與寵物裝備的關鍵資源。",
             callout: "🏆 無盡塔《通天魔王》每週日 24:00 結算週排名，前五名可獲得海量水晶獎勵！",
             items: [
               "<strong>水晶通用用途</strong>：寵物回爐、購買裝備 13（銅、鐵裝備升級）、購買副本門票。",
               "<strong>水晶專屬用途</strong>：寵物裝備升級與進化等金幣無法取代的功能。",
-              "<strong>《通天魔王》地點與條件</strong>：漁薩醫院 <code>(21,14)</code>｜需求 <strong>五轉 140、無需門票</strong>、單人副本（無法組隊）。",
-              "<strong>接關與獎勵規則</strong>：自由進出、單週內紀錄接關（例如 9 層退出，再進入從 9 層開始）；每通關 9 層可領取一次水晶獎勵。"
+              "<strong>挑戰地點與條件</strong>：漁薩醫院 <code>(21,14)</code>｜等級需求 <strong>五轉 140、無需門票</strong>、單人副本（無法組隊）。",
+              "<strong>接關與獎勵規則</strong>：自由進出、單週內紀錄接關（9 層退出副本，再次進入從 9 層開始）；每通關 9 層可領取一次水晶獎勵。"
             ],
             checklist: [
               "前往漁薩醫院 (21,14) 挑戰無盡塔《通天魔王》",
               "每通關 9 層領取一次水晶獎勵",
               "善用綁定水晶升級寵物裝備或購買裝備 13"
+            ]
+          },
+          {
+            id: "demon-tower",
+            icon: "👹",
+            title: "魔王刷樓（單人／組隊）",
+            desc: "醫院 (25,13)｜五轉 130 地獄通行證，5F 掉永久騎證與稱號",
+            summary: "可單人或組隊挑戰的智能副本，每層皆有機會獲得 2 轉 79 級 MM 禮盒，5F 更產出永久騎證與強力寶石。",
+            items: [
+              "<strong>地點與條件</strong>：醫院 <code>(25,13)</code>｜等級需求：五轉 130｜入場條件：<strong>地獄通行證</strong>（金幣／水晶商城購買）。"
+            ],
+            table: {
+              headers: ["樓層", "掉落獎項重點"],
+              rows: [
+                ["第一層", "水晶、聲望、石幣、活力、體力水晶、純鋼、藏寶圖、2轉79級MM禮盒"],
+                ["第二層", "80經驗丹、聲望、水晶、石幣、力量水晶、純鋼、藏寶圖、2轉79級MM禮盒"],
+                ["第三層", "通用碎片、(綁)地獄通行證、80經驗丹、活力、石幣、速度水晶、純鋼、藏寶圖、2轉79級MM禮盒"],
+                ["第四層", "幸運毒霧寶石Lv4、石幣、(綁)地獄通行證、通用碎片、耐力水晶、藏寶圖、2轉79級MM禮盒"],
+                ["第五層", "遺落稱號碎片、[稱號]閻羅霸主、飾品精工卷軸、寵物騎證碎片、巴朵蘭恩騎證(永久)、左迪洛斯騎證(永久)、勇士的頭盔、懶人80經驗丹、幸運各類寶石Lv4（毒霧/石化/混迷/昏睡/滋潤/恩惠/治癒）、艾草、通用碎片、四屬能力水晶、聖獸之魂、藏寶圖、海王之眼、潮汐水晶、2轉79級MM禮盒"]
+              ]
+            },
+            checklist: [
+              "於金幣或水晶商城購買地獄通行證",
+              "前往醫院 (25,13) 挑戰魔王刷樓 1F～5F",
+              "拚 5F 永久騎證（巴朵蘭恩／左迪洛斯）與 2轉79級MM禮盒"
+            ]
+          },
+          {
+            id: "hero-battlefield",
+            icon: "🏛️",
+            title: "《英雄戰場》132 層副本",
+            desc: "單人單次挑戰（四星半），每角色限領一次樓層獎勵",
+            summary: "逐層挑戰並擊敗 20、40、60、80、100、120、132 關主獲取獎勵，擊敗後可解鎖電梯直傳服務。",
+            callout: "🎇 特別注意：此副本每角色只能領取一次對應獎項，無重複刷樓領獎！且需注意山洞、傳送磚、樓梯陷阱，踩中會掉回 1F。",
+            items: [
+              "<strong>門票與難度</strong>：聲望商城購買「英雄戰場羽毛」（<strong>1,000 聲望</strong>）｜難易度：★★★★☆（四星半）。",
+              "<strong>通關建議</strong>：建議訓練魔法抗性、提高血量，利用劇毒及撕裂擊敗關主。"
+            ],
+            table: {
+              headers: ["樓層", "通關獎勵（限領一次）", "NPC 電梯直傳費用"],
+              rows: [
+                ["20F", "懶人80丹", "200 金幣"],
+                ["40F", "100活力", "500 金幣"],
+                ["60F", "79等殘疾MM [空石]", "1,000 金幣"],
+                ["80F", "粽橫尼斯稱號 [使用防禦+5]", "2,000 金幣"],
+                ["100F", "超能魔方", "3,000 金幣"],
+                ["120F", "機人龍禮盒 [隨機開T技]", "5,000 金幣"],
+                ["132F", "英雄戰場禮包（快拆金手套＋[稱號]尼斯大陸英雄[攻敏+3]＋MM玩偶）", "—"]
+              ]
+            },
+            checklist: [
+              "在聲望商城花費 1,000 聲望購買「英雄戰場羽毛」",
+              "提升魔法抗性與血量，善用劇毒與撕裂通關",
+              "領取 132F 英雄戰場禮包（快拆金手套＋稱號）"
+            ]
+          },
+          {
+            id: "flame-peak",
+            icon: "🌋",
+            title: "火焰登峰（單人 20F）",
+            desc: "漁村醫院 (40,10)｜聲望 1,000 入場，非 100% 通關機制",
+            summary: "總共 20 層的單人挑戰副本，BOSS 位於第 20F，是收集各類騎證與進階資源的熱門去處。",
+            callout: "⚠️ 挑戰機制：每層並非 100% 通關，有機率停留在當前樓層，需再次挑戰。",
+            items: [
+              "<strong>門票需求</strong>：聲望 <code>1,000</code>。",
+              "<strong>進入地點</strong>：漁村醫院 <code>(40,10)</code>（可使用副本列表傳送）。",
+              "<strong>建議等級</strong>：五轉 140。",
+              "<strong>樓層與獎勵</strong>：總樓層 20F（BOSS 出現於第 20F）；第 <strong>5 / 10 / 15 / 20</strong> 層皆有獎勵。"
+            ],
+            checklist: [
+              "準備 1,000 聲望與五轉 140 戰力",
+              "從副本列表傳送至漁村醫院 (40,10) 挑戰 20F"
+            ]
+          },
+          {
+            id: "jibi-prank",
+            icon: "🎭",
+            title: "真假吉比的惡作劇",
+            desc: "薩姆吉爾莊園村長家｜8 影 1 真，每日可領 2 次戰點與特效",
+            summary: "吉比在洞穴準備了 8 個假影子，找出並擊敗真正的吉比即可獲得固定戰點與豐富隨機獎池。",
+            callout: "每天每角色最多領取 2 次獎勵；單人副本可組隊協助，但不可使用召喚功能。",
+            items: [
+              "<strong>NPC 位置</strong>：薩姆吉爾莊園－村長家（答題後進入「吉比洞穴」）。",
+              "<strong>入場方式 ①</strong>：金幣或水晶商城購買「稀土羽毛」進入。",
+              "<strong>入場方式 ②</strong>：擁有莊園的家族成員，可直接與 NPC 對話免費進入。",
+              "<strong>固定獎勵</strong>：<code>戰點 ×10</code>。",
+              "<strong>隨機戰點類</strong>：戰點 ×20 / ×30 / ×40。",
+              "<strong>裝備升級素材</strong>：手套、盾牌、鞋子、帽子、鎧甲、武器升級石。",
+              "<strong>特殊素材</strong>：海王之眼、潮汐水晶、天空下身箱（手套／鞋子／腰帶／護盾）。",
+              "<strong>攻擊特效</strong>：綠竹林、核爆震盪、烽火連天、冰泉噴湧、野火燎原、霧化核爆、電閃雷鳴、雷霆萬鈞。",
+              "<strong>特殊手套</strong>：五指皮甲／五指硬皮／五指硬石／快拆金手套（以上四種可機率合成「流星手套」）。"
+            ],
+            checklist: [
+              "取得稀土羽毛或確認莊園家族資格",
+              "完成每日 2 次真假吉比挑戰領取戰點與隨機寶箱"
+            ]
+          },
+          {
+            id: "sky-party",
+            icon: "☁️",
+            title: "《天空五人組隊副本》",
+            desc: "6 星高難度組隊挑戰｜2026/12/04 修正樓層獎勵",
+            summary: "需善用屬性壓制、魔法抗性與 PK 技巧擊敗地水火風四屬守護與 5F 柯黑穆肯。",
+            callout: "無法召喚隊員；登出/斷線會退回水池（補門票可接關）。各層領獎退出會結束副本，建議不要以前四層當目標刷！",
+            items: [
+              "<strong>入場條件</strong>：天空通行證 <code>300 金幣 / 2,250 水晶</code>［商城］｜難易度：★★★★★★（六星）。",
+              "<strong>副本特性</strong>：任何戰鬥結束自動回滿 HP/MP｜每日挑戰上限：<strong>10 次</strong>。"
+            ],
+            table: {
+              headers: ["樓層 / BOSS", "掉落獎勵（2026/12/04 修正）"],
+              rows: [
+                ["1F 地守護", "幸運的大地寶石Lv4、幸運光/鏡/守護寶石、300水晶、天空耳環(調和/彩虹)、里昂蛙蛋、體力水晶、猴子偷桃(正/反)、藏寶圖"],
+                ["2F 水守護", "幸運的水之寶石Lv4、幸運光/鏡/守護寶石、300水晶、天空耳環(調和/彩虹)、里昂蛙蛋、力量水晶、猴子偷桃(正/反)、藏寶圖"],
+                ["3F 火守護", "幸運的火炎寶石Lv4、幸運光/鏡/守護寶石、300水晶、天空耳環(調和/彩虹)、里昂蛙蛋、速度水晶、猴子偷桃(正/反)、藏寶圖"],
+                ["4F 風守護", "幸運的疾風寶石Lv4、幸運光/鏡/守護寶石、300水晶、天空耳環(調和/彩虹)、里昂蛙蛋、耐力水晶、猴子偷桃(正/反)、藏寶圖、海王之眼、潮汐水晶"],
+                ["5F 柯黑穆肯", "隨機復活石寶箱、幸運石化/昏睡/混迷/毒霧寶石Lv5、稱號秀操作、真．靈力鎧、飾品精工卷軸、天空耳環、聖獸之魂、藏寶圖、Q幽靈海盜蛋、2轉79級MM禮盒"]
+              ]
+            },
+            checklist: [
+              "組滿 5 人隊伍並備妥天空通行證與魔抗裝",
+              "挑戰至 5F 柯黑穆肯領取 Lv5 寶石、真．靈力鎧與 2轉79級MM禮盒"
             ]
           }
         ]
@@ -912,7 +1087,7 @@
             summary: "石器時代最迷人的地方就是自由度，沒有一定要拚到最強，照自己的步調享受回憶也是一種玩法。",
             items: [
               "<strong>回憶石器</strong>：收集自己以前學生時期想要卻一直沒拿到的經典寵物。",
-              "<strong>休閒放鬆</strong>：練女寵培養感情、逛地圖看風景，學小智一樣走向「寵物收集大師」之路！"
+              "<strong>休閒放鬆</strong>：練女寵培養感情、逛地圖看風景，朝「寵物收集大師」之路邁進！"
             ],
             checklist: [
               "列下自己以前最想抓的一隻回憶寵物並完成捕捉"
@@ -922,7 +1097,7 @@
       }
     ];
 
-    const STORAGE_KEY = "stonetest_guide_checked_v2";
+    const STORAGE_KEY = "stonetest_guide_checked_v3";
     let checkedState = {};
     try {
       checkedState = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
@@ -967,13 +1142,17 @@
 
     function nodeMatchesQuery(node, q) {
       if (!q) return false;
+      const tableText = node.table
+        ? [...node.table.headers, ...node.table.rows.flat()].join(" ")
+        : "";
       const hay = [
         node.title,
         node.desc,
         node.summary,
         node.callout || "",
         ...(node.items || []),
-        ...(node.checklist || [])
+        ...(node.checklist || []),
+        tableText
       ].join(" ").toLowerCase();
       return hay.includes(q);
     }
@@ -1068,7 +1247,7 @@
       if (node.table) {
         tableHtml = `
           <div class="section-block">
-            <h4>📊 對照表</h4>
+            <h4>📊 獎勵與資料對照表</h4>
             <table class="guide-table">
               <thead><tr>${node.table.headers.map(h => `<th>${h}</th>`).join("")}</tr></thead>
               <tbody>${node.table.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>
@@ -1140,7 +1319,7 @@
 
     searchInput.addEventListener("input", () => renderTree());
 
-    // Initial render & auto-open first node
+    // Initial render
     updateProgress();
     activeNodeId = "faq";
     renderTree();
